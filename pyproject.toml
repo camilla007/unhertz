@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unhertz"
+version = "0.1.0"
+description = "A CLI for politely informing unwanted instruments that their services are no longer required."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Camilla Buys", email = "camilla.buys@gmail.com" }]
+keywords = ["audio", "music", "source-separation", "demucs", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Sound/Audio :: Analysis",
+]
+dependencies = ["numpy>=1.26", "platformdirs>=4", "filelock>=3.16"]
+
+[project.urls]
+Homepage = "https://github.com/camilla007/unhertz"
+Source = "https://github.com/camilla007/unhertz"
+Issues = "https://github.com/camilla007/unhertz/issues"
+
+[project.scripts]
+unhertz = "unhertz.cli:main"
+
+[project.optional-dependencies]
+inference = ["demucs==4.1.0", "torch>=2.6", "safetensors>=0.6"]
+dev = ["build>=1.2", "pytest>=8", "PyYAML>=6", "ruff>=0.9", "twine>=6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -m 'not integration'"
+markers = ["integration: optional real-model inference; requires explicitly supplied model and audio"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv*/
+.validation/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.DS_Store
+# Audio and model artifacts belong in user caches, never distribution archives.
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.th
+*.ckpt
+*.pth
+*.onnx
+*.safetensors
