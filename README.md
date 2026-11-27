@@ -9,7 +9,7 @@ isolates the parts you select. Your guitarist remains blissfully unaware.
 The main ambition is cymbal removal from fully mixed rock and metal. That needs a drum sub-stem
 model; an ordinary four-stem separator cannot tell a ride from a snare merely because we ask nicely.
 
-**Release status:** initial implementation with real CPU and CUDA inference verified for vocals, guitar,
+**Release status:** [0.1.0 is available on PyPI](https://pypi.org/project/unhertz/0.1.0/) as an initial alpha, with real CPU and CUDA inference verified for vocals, guitar,
 and the six-stem cymbal pipeline. See [quality and validation](docs/QUALITY.md) for the
 tested boundary. Model code and checkpoint permissions are separate: the six-stem DrumSep weights
 have unclear licensing. Demucs's author also explicitly says its weights' licensing is unclear.

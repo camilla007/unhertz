@@ -1,8 +1,10 @@
 # Publishing the eviction notice
 
-The repository is prepared for version 0.1.0, an initial alpha. A push runs CI only. Publishing
-requires a matching version tag and a manual run of the Release workflow. This guide does not
-mean the package has already been published.
+Version [0.1.0](https://pypi.org/project/unhertz/0.1.0/), an initial alpha, was published on
+2026-11-27. The first-release steps below document that procedure; do not recreate its tag or
+republish its files. For subsequent releases, increment the version and substitute the new
+version in all commands. A push runs CI only. Publishing requires a matching version tag and a
+manual run of the Release workflow.
 
 ## One-time setup
 

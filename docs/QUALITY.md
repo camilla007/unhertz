@@ -17,8 +17,8 @@ separation quality.
 | Full-song inference | Real pretrained backend on licensed real audio, decoded output checks | HTDemucs four- and six-source CPU and CUDA checks passed |
 | Cymbal pipeline | Full mix to drums to six sub-stems, removal/reduction/isolation | CPU and CUDA checks passed; checkpoint licensing remains unresolved |
 | GPU | Exact hardware, driver, PyTorch/CUDA build, successful processing | CUDA kernel check and all three real-model targets passed |
-| GitHub Actions | Remote workflow result | Not run by local preparation |
-| Publication | Authorized GitHub/PyPI release | Not performed |
+| GitHub Actions | Remote workflow result | Release commit passed Linux Python 3.11/3.12 and macOS CI |
+| Publication | Authorized GitHub/PyPI release | Version 0.1.0 published to PyPI on 2026-11-27 through Trusted Publishing |
 
 Packaging verification on 2026-11-27 built an isolated sdist and a wheel from that sdist with
 setuptools 84.2.1; both passed Twine validation. Archive inspection found no weights or audio, and
@@ -100,11 +100,19 @@ judging cymbal leakage or damage to retained instruments.
 
 ## Release readiness
 
-The code, CLI, offline tests, CPU/CUDA integration checks, lossless deliverables, packaging,
-installation checks, and documentation are prepared for an initial alpha release. GitHub Actions
-and Trusted Publishing workflows are included. Local preparation does not verify remote CI or
-configure a PyPI publisher. Check the repository's Actions page for the current CI result and
-follow [RELEASING.md](RELEASING.md) before publication. PyPI publication is a separate maintainer step.
+Version [0.1.0](https://pypi.org/project/unhertz/0.1.0/) was published on 2026-11-27 from tag
+`v0.1.0`, commit `766ee6b92c8255f6b7a0d7850a7e187dc7128396`.
+[CI](https://github.com/camilla007/unhertz/actions/runs/45973504491) passed on Linux Python 3.11/3.12
+and macOS. The [Release workflow](https://github.com/camilla007/unhertz/actions/runs/45973746257)
+passed its checks and published through the protected `pypi` environment using Trusted Publishing.
+
+The public PyPI wheel was installed into a fresh Python 3.11 environment outside the checkout.
+Dependency checks, `--version`, `--help`, and `models` passed. The downloaded wheel's Python source
+matched the release checkout; both public archives passed SHA-256 verification against PyPI's
+metadata and contained no recordings or model weights. These publication checks did not rerun
+neural inference; the real CPU/CUDA evidence above remains the inference validation record.
+
+Follow [RELEASING.md](RELEASING.md) for later releases. PyPI versions cannot be overwritten.
 
 Checkpoint permissions remain unresolved for all three integrated models. This blocks a claim
 of unrestricted commercial use or bundled-weight redistribution, regardless of the successful
