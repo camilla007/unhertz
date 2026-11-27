@@ -22,7 +22,18 @@ Use Python 3.11 or 3.12 for inference. Install [FFmpeg](https://ffmpeg.org/downl
 `ffprobe`, and make both executables available on `PATH`. Ubuntu/Debian: `sudo apt install ffmpeg`;
 macOS with Homebrew: `brew install ffmpeg`.
 
-Clone the repository and install into its own virtual environment:
+To install version 0.1.0 from PyPI into its own virtual environment:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip
+python -m pip install 'unhertz[inference]==0.1.0'
+unhertz --help
+unhertz models
+```
+
+For a source checkout instead:
 
 ```bash
 git clone https://github.com/camilla007/unhertz.git
@@ -39,9 +50,9 @@ In a new terminal, run `source .venv/bin/activate` from the checkout before usin
 If another environment is active, you can use `./.venv/bin/unhertz` directly. A
 `command not found` error usually means the environment containing Unhertz is not active.
 
-The basic installation, `python -m pip install .`, includes audio processing and the CLI without
+The basic installation, `python -m pip install unhertz` (or `python -m pip install .` from source), includes audio processing and the CLI without
 PyTorch or model inference dependencies. Help and model listings do not load neural networks.
-No checkpoint ships in the wheel. A PyPI release has not been published by this setup procedure.
+No checkpoint ships in the wheel.
 
 Model acquisition is explicit. Review the provenance and permissions in `unhertz models` and
 [MODELS.md](docs/MODELS.md), then download the model you need:
